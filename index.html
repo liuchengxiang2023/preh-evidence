@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PREH | Perioperative Recovery &amp; Evidence Hub (preh-evidence.org)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'" />
+</head>
+<body>
+  <!-- =====================================================================
+       STICKY FROSTED HEADER (U-REACH Signature Airy Navbar)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-logo" onclick="switchView('portal')">
+        <!-- Multi-faceted Translucent Violet Diamond Emblem -->
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="2" width="22.6" height="22.6" rx="5" transform="rotate(45 18 2)" fill="#EDE9FE"/>
+          <rect x="18" y="5.5" width="17.6" height="17.6" rx="4" transform="rotate(45 18 5.5)" fill="#8B5CF6" fill-opacity="0.35"/>
+          <rect x="18" y="8.8" width="13" height="13" rx="3" transform="rotate(45 18 8.8)" fill="#5B46E8"/>
+        </svg>
+        <span class="brand-wordmark">PREH</span>
+        <span class="brand-tag" data-i18n="brand_badge">Living Evidence</span>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-item active" data-view="portal" onclick="switchView('portal')" data-i18n="nav_portal">Home</button>
+        <button class="nav-item" data-view="bubble" onclick="switchView('bubble')" data-i18n="nav_bubble">Intervention Explorer</button>
+        <button class="nav-item" data-view="forest" onclick="switchView('forest')" data-i18n="nav_forest">Forest Comparison</button>
+        <button class="nav-item" data-view="sdm" onclick="switchView('sdm')" data-i18n="nav_sdm">Shared Decision Tool</button>
+        <button class="nav-item" data-view="database" onclick="switchView('database')" data-i18n="nav_db">Database (1,149)</button>
+        <button class="nav-item" data-view="methods" onclick="switchView('methods')" data-i18n="nav_methods">Methods &amp; Citation</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="pill-platforms-btn" onclick="switchView('bubble')">
+          <span>⊞</span> <span data-i18n="btn_platforms_pill">Explore EBI-PedED</span>
+        </button>
+        <button class="lang-pill" id="langBtn" onclick="toggleLanguage()">中文 / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 1: PORTAL HOME (U-REACH Aesthetic Hero + Cycle SVG + Table)
+       ===================================================================== -->
+  <section id="view-portal" class="view-panel active">
+    <div class="hero-band">
+      <div class="hero-grid">
+        <!-- Left: Signature 4-Node Circular Living Synthesis Diagram -->
+        <div class="hero-cycle-wrap">
+          <svg width="390" height="360" viewBox="0 0 390 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#5B46E8" flood-opacity="0.14"/>
+              </filter>
+              <marker id="arrowV" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8 5 L 1 8.5 z" fill="#7C69EF"/>
+              </marker>
+            </defs>
+
+            <!-- Soft Halo Rings -->
+            <circle cx="195" cy="182" r="118" stroke="#DDD6FE" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="195" cy="182" r="64" fill="#FFFFFF" fill-opacity="0.88" filter="url(#softGlow)"/>
+            <circle cx="195" cy="182" r="46" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.2"/>
+
+            <!-- Center Diamond Core -->
+            <rect x="195" y="158" width="34" height="34" rx="7" transform="rotate(45 195 158)" fill="#5B46E8"/>
+            <rect x="195" y="165" width="24" height="24" rx="5" transform="rotate(45 195 165)" fill="#A78BFA" fill-opacity="0.45"/>
+
+            <!-- 4 Curved Directional Arcs -->
+            <path d="M 232 76 A 114 114 0 0 1 301 144" stroke="#7C69EF" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowV)"/>
+            <path d="M 301 220 A 114 114 0 0 1 232 288" stroke="#7C69EF" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowV)"/>
+            <path d="M 158 288 A 114 114 0 0 1 89 220" stroke="#7C69EF" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowV)"/>
+            <path d="M 89 144 A 114 114 0 0 1 158 76" stroke="#7C69EF" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowV)"/>
+
+            <!-- Node 1: Top (Umbrella Review) -->
+            <g filter="url(#softGlow)">
+              <circle cx="195" cy="64" r="27" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <path d="M183 66 C183 58, 207 58, 207 66 Z" fill="#5B46E8"/>
+              <path d="M195 66 V73 C195 75, 198 75, 198 73" stroke="#5B46E8" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="215" cy="45" r="9.5" fill="#5B46E8"/>
+              <text x="215" y="48.5" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="800" font-family="Figtree,sans-serif">1</text>
+            </g>
+            <text x="195" y="24" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="700" font-family="Figtree,sans-serif">Umbrella Review</text>
+
+            <!-- Node 2: Right (Forensic Audit) -->
+            <g filter="url(#softGlow)">
+              <circle cx="313" cy="182" r="27" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <rect x="304" y="172" width="18" height="20" rx="3" stroke="#5B46E8" stroke-width="2" fill="#F5F3FF"/>
+              <path d="M308 182 L312 186 L319 178" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="333" cy="163" r="9.5" fill="#5B46E8"/>
+              <text x="333" y="166.5" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="800" font-family="Figtree,sans-serif">2</text>
+            </g>
+            <text x="350" y="224" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="700" font-family="Figtree,sans-serif">Forensic Audit</text>
+
+            <!-- Node 3: Bottom (GRADE & eSMD) -->
+            <g filter="url(#softGlow)">
+              <circle cx="195" cy="300" r="27" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <rect x="186" y="301" width="4" height="8" rx="1" fill="#5B46E8"/>
+              <rect x="193" y="295" width="4" height="14" rx="1" fill="#5B46E8"/>
+              <rect x="200" y="290" width="4" height="19" rx="1" fill="#10B981"/>
+              <circle cx="215" cy="281" r="9.5" fill="#5B46E8"/>
+              <text x="215" y="284.5" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="800" font-family="Figtree,sans-serif">3</text>
+            </g>
+            <text x="195" y="346" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="700" font-family="Figtree,sans-serif">GRADE &amp; eSMD</text>
+
+            <!-- Node 4: Left (Clinical Hub) -->
+            <g filter="url(#softGlow)">
+              <circle cx="77" cy="182" r="27" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <circle cx="77" cy="182" r="10" stroke="#5B46E8" stroke-width="2" fill="#F5F3FF"/>
+              <ellipse cx="77" cy="182" rx="4.5" ry="10" stroke="#5B46E8" stroke-width="1.5"/>
+              <line x1="67" y1="182" x2="87" y2="182" stroke="#5B46E8" stroke-width="1.5"/>
+              <circle cx="97" cy="163" r="9.5" fill="#5B46E8"/>
+              <text x="97" y="166.5" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="800" font-family="Figtree,sans-serif">4</text>
+            </g>
+            <text x="42" y="224" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="700" font-family="Figtree,sans-serif">Clinical Hub</text>
+          </svg>
+        </div>
+
+        <!-- Right: Editorial Hero Copy -->
+        <div>
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="hero_pill">Umbrella-Review · Forensic Re-Pooling · GRADE · Clinical Hub</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title-html">
+            Evidence-Based Interventions for <span class="accent">Pediatric Emergence Delirium</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_desc">
+            An open-access living umbrella-review &amp; clinical knowledge-translation platform synthesizing 73 meta-analyses (1,149 forensically verified surgical general-anesthesia RCT estimates) across 28 perioperative regimens.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn-brand" onclick="switchView('bubble')">
+              <span data-i18n="btn_enter_ped">Launch Intervention Explorer</span> <span>→</span>
+            </button>
+            <button class="btn-ghost-card" onclick="switchView('sdm')">
+              <span data-i18n="btn_scroll_plat">Shared Decision Tool</span> <span>→</span>
+            </button>
+          </div>
+
+          <div class="hero-trust-strip">
+            <span class="trust-chip">✓ <span data-i18n="chip_1">100% Pure Surgical RCTs</span></span>
+            <span class="trust-chip">✓ <span data-i18n="chip_2">AMSTAR-2 &amp; Algorithmic GRADE</span></span>
+            <span class="trust-chip">✓ <span data-i18n="chip_3">Open-Access CSV &amp; Visuals</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating 5-Column Metrics Bar (100% Real Completed Data) -->
+      <div class="kpi-strip-wrap">
+        <div class="kpi-strip">
+          <div class="kpi-item">
+            <div class="kpi-num">73</div>
+            <div class="kpi-lbl" data-i18n="stat_reviews">appraised MAs &amp; NMAs</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-num">1,149</div>
+            <div class="kpi-lbl" data-i18n="stat_estimates">cleaned RCT estimates</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-num">28</div>
+            <div class="kpi-lbl" data-i18n="stat_drugs">perioperative regimens</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-num">16</div>
+            <div class="kpi-lbl" data-i18n="stat_modules">head-to-head drug pairs</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-num">11</div>
+            <div class="kpi-lbl" data-i18n="stat_pure">efficacy &amp; safety outcomes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         UNIFIED INTERACTIVE EVIDENCE MODULES TABLE (100% Completed Ped-ED/EA)
+         =================================================================== -->
+    <div class="section-block" id="platforms-section">
+      <div class="section-inner">
+        <div class="sec-center-head">
+          <span class="sec-pill" data-i18n="plat_pill">Interactive Evidence Modules</span>
+          <h2 data-i18n="matrix_heading">Explore Pediatric Emergence Delirium &amp; Agitation (EBI-PedED)</h2>
+          <p data-i18n="matrix_sub">
+            Navigate directly into any of the four interactive synthesis interfaces built upon our 73-review, 1,149-estimate pediatric general-anesthesia database.
+          </p>
+        </div>
+
+        <div class="platforms-card">
+          <div class="table-scroll">
+            <table class="platforms-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_plat">EVIDENCE MODULE</th>
+                  <th data-i18n="th_mas">REVIEWS / ESTIMATES</th>
+                  <th data-i18n="th_int">REGIMENS / PAIRS</th>
+                  <th data-i18n="th_pop">POPULATION</th>
+                  <th data-i18n="th_explore">INTERFACE</th>
+                  <th data-i18n="th_oa">OPEN ACCESS</th>
+                </tr>
+              </thead>
+              <tbody id="platforms-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         TINTED BAND: THE 4-STEP LIVING METHOD & STAKEHOLDERS
+         =================================================================== -->
+    <div class="section-block tinted">
+      <div class="section-inner">
+        <div class="sec-center-head">
+          <span class="sec-pill" data-i18n="meth_pill">Methodology &amp; Impact</span>
+          <h2 data-i18n="meth_band_title">How PREH turns fragmented reviews into bedside clarity</h2>
+          <p data-i18n="meth_band_sub">Adapted from the U-REACH living knowledge-translation framework for perioperative &amp; anesthesia medicine.</p>
+        </div>
+
+        <div class="method-split">
+          <div class="step-timeline">
+            <div class="step-row">
+              <div class="step-icon-circle" style="background:#10B981;">1</div>
+              <div>
+                <h4 data-i18n="step1_t">Comprehensive Umbrella Retrieval</h4>
+                <p data-i18n="step1_d">Systematic capture of all pairwise and network meta-analyses across perioperative pharmacological and multimodal interventions.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-icon-circle" style="background:#3B82F6;">2</div>
+              <div>
+                <h4 data-i18n="step2_t">Primary-Trial Forensic De-Contamination</h4>
+                <p data-i18n="step2_d">Every primary study is audited to purge non-RCTs, adult cohorts, or non-surgical sedation trials, re-pooling clean general-anesthesia RCTs.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-icon-circle" style="background:#F97316;">3</div>
+              <div>
+                <h4 data-i18n="step3_t">Harmonised eSMD, eNNT &amp; Algorithmic GRADE</h4>
+                <p data-i18n="step3_d">All binary and continuous outcomes are harmonised onto a common clinical scale alongside AMSTAR-2 and objective GRADE certainty ratings.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-icon-circle" style="background:#6C5CE7;">4</div>
+              <div>
+                <h4 data-i18n="step4_t">Stakeholder-Tailored Interactive Hub</h4>
+                <p data-i18n="step4_d">Multi-outcome bubble matrices, BMJ-grade forest comparisons, and preference-weighted decision tools for clinicians, guideline panels, and families.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stakeholder-cards">
+            <div class="stake-card">
+              <h3 data-i18n="stk1_t">For Clinical Anesthesiologists</h3>
+              <p data-i18n="stk1_d">Compare 28 single and combination regimens simultaneously across delirium reduction, analgesia, extubation speed, PONV, and bradycardia risk.</p>
+              <button class="btn-open-live" onclick="switchView('sdm')"><span data-i18n="stk1_btn">Launch Shared Decision Tool →</span></button>
+            </div>
+            <div class="stake-card">
+              <h3 data-i18n="stk2_t">For Guideline Panels &amp; Methodologists</h3>
+              <p data-i18n="stk2_d">Inspect deduplicated best-evidence forest plots (vs placebo and direct head-to-head active comparators) with transparent GRADE downgrade notes.</p>
+              <button class="btn-preview-soon" onclick="switchView('forest')"><span data-i18n="stk2_btn">Open Forest Plot Explorer →</span></button>
+            </div>
+            <div class="stake-card">
+              <h3 data-i18n="stk3_t">For Open-Science Researchers</h3>
+              <p data-i18n="stk3_d">Filter all 1,149 standardized estimates by surgical type, administration route, anesthetic maintenance, and download customized CSV tables.</p>
+              <button class="btn-preview-soon" onclick="switchView('database')"><span data-i18n="stk3_btn">Browse 1,149-Estimate Database →</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 2: INTERVENTION BUBBLE EXPLORER (EBI-ADHD / BMJ Fig. 4 Style)
+       ===================================================================== -->
+  <section id="view-bubble" class="view-panel">
+    <div class="subpage-banner">
+      <div class="subpage-inner subpage-top-row">
+        <div>
+          <div class="module-crumb">● EBI-PedED · Flagship Platform</div>
+          <h1 data-i18n="bub_heading">Intervention Efficacy &amp; Safety Explorer</h1>
+          <p data-i18n="bub_sub">Inspect multi-domain clinical benefit, recovery speed, and adverse-event profile for each perioperative agent</p>
+        </div>
+        <div class="tool-switcher">
+          <button class="tool-tab active" onclick="switchView('bubble')" data-i18n="tab_bub">Bubble Profile</button>
+          <button class="tool-tab" onclick="switchView('forest')" data-i18n="tab_for">Forest Plot</button>
+          <button class="tool-tab" onclick="switchView('sdm')" data-i18n="tab_sdm">Decision Tool</button>
+          <button class="tool-tab" onclick="switchView('database')" data-i18n="tab_db">Full Database</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace-body">
+      <div class="control-card" style="grid-template-columns: 320px 1fr;">
+        <div class="ctrl-field">
+          <label data-i18n="bub_select">Select Pharmacological Agent</label>
+          <select id="bub-drug" onchange="renderBubbleProfile()"></select>
+        </div>
+        <div style="font-size:13.5px; color:var(--slate-600); padding-bottom:4px;">
+          <span class="leg-chip"><span style="color:#10B981;">●</span> Beneficial (eSMD &gt; 0)</span>
+          <span class="leg-chip"><span style="color:#EF4444;">●</span> Adverse / Delay (eSMD &lt; 0)</span>
+          <span class="leg-chip"><span style="color:#94A3B8;">●</span> Non-significant</span>
+          <span style="margin-left:8px;">Circle size = RCTs (k) · Ring width = GRADE · <strong>*</strong> = P &lt; 0.05</span>
+        </div>
+      </div>
+
+      <div class="surface-card" id="bubble-svg-wrap"></div>
+      <div class="inspector-callout" id="bubble-detail">
+        Hover or click any bubble above to inspect exact pooled effect size, raw metric, eNNT/eNNH, study count (k), and source review.
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 3: INTERACTIVE FOREST COMPARISON (BMJ Fig. 5 & 6 Grid Style)
+       ===================================================================== -->
+  <section id="view-forest" class="view-panel">
+    <div class="subpage-banner">
+      <div class="subpage-inner subpage-top-row">
+        <div>
+          <div class="module-crumb">● EBI-PedED · Comparative Synthesis</div>
+          <h1 data-i18n="for_heading">BMJ Comparative Forest Plot Explorer</h1>
+          <p data-i18n="for_sub">Deduplicated best-evidence estimates harmonised to equivalent standardised mean difference (eSMD &gt; 0 favours intervention)</p>
+        </div>
+        <div class="tool-switcher">
+          <button class="tool-tab" onclick="switchView('bubble')" data-i18n="tab_bub">Bubble Profile</button>
+          <button class="tool-tab active" onclick="switchView('forest')" data-i18n="tab_for">Forest Plot</button>
+          <button class="tool-tab" onclick="switchView('sdm')" data-i18n="tab_sdm">Decision Tool</button>
+          <button class="tool-tab" onclick="switchView('database')" data-i18n="tab_db">Full Database</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace-body">
+      <div class="control-card" style="grid-template-columns: 260px 290px 230px 1fr;">
+        <div class="ctrl-field">
+          <label data-i18n="for_mode_lbl">Comparison Mode</label>
+          <select id="for-mode" onchange="updateForestOutcomes(); renderInteractiveForest();">
+            <option value="PLACEBO">vs Placebo (All 11 Core Outcomes)</option>
+            <option value="PRIMARY_MATRIX">vs Placebo (ED / EA / PAED Split)</option>
+            <option value="ACTIVE">Direct Head-to-Head Active (k_dir ≥ 2)</option>
+          </select>
+        </div>
+        <div class="ctrl-field">
+          <label data-i18n="for_out_lbl">Target Clinical Outcome</label>
+          <select id="for-outcome" onchange="renderInteractiveForest()"></select>
+        </div>
+        <div class="ctrl-field">
+          <label data-i18n="for_sort_lbl">Sort Order</label>
+          <select id="for-sort" onchange="renderInteractiveForest()">
+            <option value="ES_DESC">Largest Benefit First</option>
+            <option value="CLASS">Pharmacological Class</option>
+            <option value="K_DESC">Number of Trials (k)</option>
+          </select>
+        </div>
+        <div style="font-size:13px; color:var(--slate-600); padding-bottom:6px;">
+          <span class="leg-chip"><span style="color:#0072B2;font-weight:800;">◆</span> Significant (P &lt; 0.05)</span>
+          <span class="leg-chip"><span style="color:#E68A00;font-weight:800;">■</span> Non-significant</span>
+        </div>
+      </div>
+
+      <div class="surface-card" id="forest-svg-wrap"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 4: SHARED DECISION-MAKING TOOL (BMJ Fig. 7 Style)
+       ===================================================================== -->
+  <section id="view-sdm" class="view-panel">
+    <div class="subpage-banner">
+      <div class="subpage-inner subpage-top-row">
+        <div>
+          <div class="module-crumb">● EBI-PedED · Point-of-Care Personalization</div>
+          <h1 data-i18n="sdm_heading">Preference-Weighted Clinical Decision Support Tool</h1>
+          <p data-i18n="sdm_sub">Customize clinical outcome priorities for a specific surgical child to rank 15 core monotherapies by net utility</p>
+        </div>
+        <div class="tool-switcher">
+          <button class="tool-tab" onclick="switchView('bubble')" data-i18n="tab_bub">Bubble Profile</button>
+          <button class="tool-tab" onclick="switchView('forest')" data-i18n="tab_for">Forest Plot</button>
+          <button class="tool-tab active" onclick="switchView('sdm')" data-i18n="tab_sdm">Decision Tool</button>
+          <button class="tool-tab" onclick="switchView('database')" data-i18n="tab_db">Full Database</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace-body">
+      <div class="sdm-grid">
+        <div class="sdm-panel">
+          <div style="font-family:var(--font-display);font-weight:800;font-size:14.5px;color:var(--slate-900);margin-bottom:10px;" data-i18n="sdm_presets">
+            Clinical Scenario Presets
+          </div>
+          <div class="preset-grid">
+            <button class="preset-pill" onclick="applyPreset(95,60,40,50,45)">High-Delirium Risk</button>
+            <button class="preset-pill" onclick="applyPreset(75,50,95,60,60)">Fast-Track Day Surgery</button>
+            <button class="preset-pill" onclick="applyPreset(80,95,50,70,75)">ENT Tonsillectomy</button>
+            <button class="preset-pill" onclick="applyPreset(85,55,55,95,85)">Strabismus (PONV/OCR)</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-lbl-row"><span data-i18n="w_edea">1. Prevent ED / EA &amp; Severity</span><span class="slider-val-badge" id="val-w1">90</span></div>
+            <input type="range" id="w1" min="0" max="100" value="90" oninput="renderSDM()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-lbl-row"><span data-i18n="w_pain">2. Postoperative Analgesia / Rescue</span><span class="slider-val-badge" id="val-w2">65</span></div>
+            <input type="range" id="w2" min="0" max="100" value="65" oninput="renderSDM()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-lbl-row"><span data-i18n="w_recov">3. Avoid Emergence / PACU Delay</span><span class="slider-val-badge" id="val-w3">60</span></div>
+            <input type="range" id="w3" min="0" max="100" value="60" oninput="renderSDM()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-lbl-row"><span data-i18n="w_ponv">4. Prevent PONV</span><span class="slider-val-badge" id="val-w4">50</span></div>
+            <input type="range" id="w4" min="0" max="100" value="50" oninput="renderSDM()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-lbl-row"><span data-i18n="w_ae">5. Avoid Bradycardia / Airway AEs</span><span class="slider-val-badge" id="val-w5">55</span></div>
+            <input type="range" id="w5" min="0" max="100" value="55" oninput="renderSDM()" />
+          </div>
+
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--slate-100);">
+            <label style="display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--slate-700);cursor:pointer;">
+              <input type="checkbox" id="sdm-grade-wt" checked onchange="renderSDM()" style="accent-color:var(--brand-600);width:16px;height:16px;" />
+              <span data-i18n="w_grade_chk">Weight estimates by GRADE certainty</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modern-table-card">
+          <div class="table-scroll" id="sdm-results"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 5: COMPLETE 1,149-ROW EVIDENCE DATABASE
+       ===================================================================== -->
+  <section id="view-database" class="view-panel">
+    <div class="subpage-banner">
+      <div class="subpage-inner subpage-top-row">
+        <div>
+          <div class="module-crumb">● EBI-PedED · Open Data Repository</div>
+          <h1 data-i18n="db_heading">Complete Pediatric ED/EA Evidence Database</h1>
+          <p id="db-count-badge">Showing 1,149 of 1,149 forensically verified estimates</p>
+        </div>
+        <div class="tool-switcher">
+          <button class="tool-tab" onclick="switchView('bubble')" data-i18n="tab_bub">Bubble Profile</button>
+          <button class="tool-tab" onclick="switchView('forest')" data-i18n="tab_for">Forest Plot</button>
+          <button class="tool-tab" onclick="switchView('sdm')" data-i18n="tab_sdm">Decision Tool</button>
+          <button class="tool-tab active" onclick="switchView('database')" data-i18n="tab_db">Full Database</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace-body">
+      <div class="control-card">
+        <div class="ctrl-field">
+          <label data-i18n="f_search">Keyword Search</label>
+          <input type="text" id="f-q" placeholder="Drug, author, surgery, route..." oninput="renderDatabaseTable()" />
+        </div>
+        <div class="ctrl-field">
+          <label data-i18n="f_tier">Outcome Domain</label>
+          <select id="f-tier" onchange="renderDatabaseTable()">
+            <option value="ALL">All 3 Domains</option>
+            <option value="Primary: ED/EA & Scales">Primary: ED/EA &amp; Scales</option>
+            <option value="Secondary: Pain & Rescue">Secondary: Pain &amp; Rescue</option>
+            <option value="Safety & Recovery: AEs">Safety &amp; Recovery: AEs</option>
+          </select>
+        </div>
+        <div class="ctrl-field">
+          <label data-i18n="f_comp">Comparator Type</label>
+          <select id="f-comp" onchange="renderDatabaseTable()">
+            <option value="ALL">All Comparators</option>
+            <option value="PLACEBO">Placebo / Saline Only</option>
+            <option value="ACTIVE">Active Head-to-Head Only</option>
+          </select>
+        </div>
+        <div class="ctrl-field">
+          <label data-i18n="f_sub">Analysis Level</label>
+          <select id="f-sub" onchange="renderDatabaseTable()">
+            <option value="ALL">All (Overall + Subgroups)</option>
+            <option value="OVERALL">Overall Estimates Only</option>
+            <option value="SUBGROUP">Clinical Subgroups</option>
+          </select>
+        </div>
+        <div class="ctrl-field">
+          <label data-i18n="f_grade">GRADE Certainty</label>
+          <select id="f-grade" onchange="renderDatabaseTable()">
+            <option value="ALL">All GRADE Levels</option>
+            <option value="High">High</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Low">Low</option>
+            <option value="Very low">Very low</option>
+          </select>
+        </div>
+        <div class="ctrl-field">
+          <button class="btn-brand" style="width:100%;justify-content:center;padding:10px 14px;font-size:13px;" onclick="exportFilteredCSV()" data-i18n="btn_export_csv">
+            ↓ Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="modern-table-card">
+        <div class="table-scroll">
+          <table class="ebi-table">
+            <thead>
+              <tr>
+                <th>Source Review</th>
+                <th>Intervention</th>
+                <th>Comparator</th>
+                <th>Outcome</th>
+                <th>Clinical Context / Subgroup</th>
+                <th>k</th>
+                <th>Harmonised eSMD [95% CI]</th>
+                <th>eNNT/H</th>
+                <th>GRADE</th>
+                <th>AMSTAR-2</th>
+              </tr>
+            </thead>
+            <tbody id="db-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 6: METHODOLOGY, AMSTAR-2 APPRAISAL & CITATION
+       ===================================================================== -->
+  <section id="view-methods" class="view-panel">
+    <div class="subpage-banner">
+      <div class="subpage-inner">
+        <div class="module-crumb">● Open Science &amp; Reproducibility</div>
+        <h1 data-i18n="meth_heading">Methodology, Quality Appraisal &amp; Citation Standards</h1>
+        <p>73 systematically appraised pairwise &amp; network meta-analyses (2013–2026) · 100% pure pediatric general-anesthesia RCT verification</p>
+      </div>
+    </div>
+
+    <div class="workspace-body">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; margin-bottom:32px;">
+        <div class="surface-card">
+          <h3 style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--slate-900);margin-bottom:10px;">
+            Forensic Triple-Eligibility &amp; Re-Pooling Protocol
+          </h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.7;">
+            <strong>1. Trial-Level Eligibility Audit:</strong> Every primary trial inside all 73 MAs/NMAs was verified individually. Adult trials, non-randomized cohorts, and procedural sedation studies (MRI, GI endoscopy, bronchoscopy) were excluded, with contaminated analyses re-pooled via DerSimonian–Laird random-effects models.<br/>
+            <strong>2. Effect-Size Harmonisation:</strong> Binary metrics (OR/RR) were transformed to equivalent standardised mean differences (eSMD) via Chinn (2000) and Kraemer–Kupfer (2006) eNNT/eNNH so <strong>eSMD &gt; 0 consistently reflects clinical benefit</strong>.<br/>
+            <strong>3. Quality &amp; Certainty:</strong> Appraised via 16-item AMSTAR-2 and algorithmic GRADE.
+          </p>
+        </div>
+
+        <div class="surface-card">
+          <h3 style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--slate-900);margin-bottom:10px;">
+            Methodological Attribution &amp; Key References
+          </h3>
+          <p style="font-size:14px;color:var(--slate-600);margin-bottom:10px;">
+            PREH (<strong>https://preh-evidence.org</strong>) is an independent perioperative evidence hub built with 100% original source code, conceptually inspired by the living umbrella-review communication paradigm:
+          </p>
+          <ul style="padding-left:18px;font-size:13px;color:var(--slate-600);line-height:1.65;">
+            <li>Gosling CJ, Cortese S, Radua J, Moher D, Delorme R, Solmi M. Umbrella-Review, Evaluation, Analysis and Communication Hub (U-REACH): a novel living umbrella review knowledge translation approach. <em>BMJ Ment Health</em> 2024;27:e301310.</li>
+            <li>De Prisco M, et al. Evidence based interventions for bipolar disorder across phases and age groups. <em>BMJ</em> 2026;394:e100216.</li>
+            <li>Chinn S. A simple method for converting an odds ratio to effect size for use in meta-analysis. <em>Stat Med</em> 2000;19:3127–31.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 style="font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--slate-900);margin-bottom:14px;">
+        AMSTAR-2 Appraisal of All 73 Included Meta-Analyses
+        <span style="font-size:13px;font-weight:500;color:var(--slate-500);margin-left:10px;">
+          High: 6 (8.2%) · Low: 19 (26.0%) · Critically Low: 48 (65.8%)
+        </span>
+      </h2>
+      <div class="modern-table-card">
+        <div class="table-scroll">
+          <table class="ebi-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Included Review</th>
+                <th>Design</th>
+                <th>RCTs (k)</th>
+                <th>Participants (N)</th>
+                <th>RCT Span</th>
+                <th>AMSTAR-2</th>
+                <th>Q2*</th>
+                <th>Q4*</th>
+                <th>Q7*</th>
+                <th>Q9*</th>
+                <th>Q11*</th>
+                <th>Q13*</th>
+                <th>Q15*</th>
+              </tr>
+            </thead>
+            <tbody id="amstar-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pipeline Module Scope Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal" onclick="closePreviewModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span class="sec-pill" id="mod-modal-code">EBI-CRBD</span>
+        <button class="lang-pill" onclick="closePreviewModal()">✕ Close</button>
+      </div>
+      <h3 id="mod-modal-title" style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--slate-900);margin-bottom:10px;"></h3>
+      <p id="mod-modal-desc" style="font-size:14.5px;color:var(--slate-600);margin-bottom:16px;line-height:1.65;"></p>
+      <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--slate-700);" id="mod-modal-meta"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div style="max-width:560px;">
+        <div class="footer-brand">PREH · preh-evidence.org</div>
+        <p style="color:#94a3b8;line-height:1.65;">
+          Perioperative Recovery &amp; Evidence Hub · Open-Science Living Umbrella-Review Platform.<br/>
+          Information is provided for academic synthesis transparency and shared clinical decision support; individual anesthesia care must be tailored by qualified clinicians.
+        </p>
+      </div>
+      <div style="text-align:right;color:#94a3b8;line-height:1.7;">
+        <div>Methodological framework cited: Gosling et al., <em>BMJ Ment Health</em> 2024; De Prisco et al., <em>BMJ</em> 2026.</div>
+        <div>© 2026 PREH (https://preh-evidence.org) · 100% Original Open-Science Codebase</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/ped_ed_ea_db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
