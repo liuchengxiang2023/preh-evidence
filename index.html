@@ -302,11 +302,11 @@
           <label data-i18n="bub_select">Select Pharmacological Agent</label>
           <select id="bub-drug" onchange="renderBubbleProfile()"></select>
         </div>
-        <div style="font-size:13.5px; color:var(--slate-600); padding-bottom:4px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13.5px; color:var(--slate-600); padding-bottom:4px;">
           <span class="leg-chip"><span style="color:#10B981;">●</span> Beneficial (eSMD &gt; 0)</span>
           <span class="leg-chip"><span style="color:#EF4444;">●</span> Adverse / Delay (eSMD &lt; 0)</span>
           <span class="leg-chip"><span style="color:#94A3B8;">●</span> Non-significant</span>
-          <span style="margin-left:8px;">Circle size = RCTs (k) · Ring width = GRADE · <strong>*</strong> = P &lt; 0.05</span>
+          <span style="margin-left:4px; white-space:nowrap;">Circle size = RCTs (k) · Ring width = GRADE · <strong>*</strong> = P &lt; 0.05</span>
         </div>
       </div>
 

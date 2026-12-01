@@ -363,6 +363,33 @@
   // -------------------------------------------------------------------------
   // 5. View 2: BMJ / EBI Multi-Outcome Bubble Matrix
   // -------------------------------------------------------------------------
+  const _measureCtx = document.createElement("canvas").getContext("2d");
+
+  function escSvg(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function measureSvgLabelWidth(text, fontSpec, minPerChar) {
+    if (_measureCtx) {
+      _measureCtx.font = fontSpec;
+      return Math.max(_measureCtx.measureText(text).width, text.length * minPerChar);
+    }
+    return text.length * minPerChar;
+  }
+
+  function splitComparisonLines(label, maxSingleLineLen) {
+    if (label.length <= maxSingleLineLen) return [label];
+    const vsIdx = label.indexOf(" vs ");
+    if (vsIdx > 0) {
+      return [label.slice(0, vsIdx), "vs " + label.slice(vsIdx + 4)];
+    }
+    return [label];
+  }
+
   function initBubbleSelect() {
     const sel = document.getElementById("bub-drug");
     const drugs = Array.from(new Set(DB.dedup_placebo_all_tiers.map((r) => r.drug_clean))).sort();
@@ -393,27 +420,71 @@
       "PACU stay",
     ];
 
-    const W_LEFT = 225;
-    const COL_W = Math.max(155, Math.min(225, 780 / cols.length));
+    const W_LEFT = 210;
+    const isTilted = cols.length > 1;
+    const COL_W = isTilted ? Math.max(114, Math.min(200, Math.floor(880 / cols.length))) : 225;
     const ROW_H = 42;
-    const TOP_H = 74;
-    const svgW = W_LEFT + cols.length * COL_W + 36;
+    const TILT_DEG = -38;
+    const rad = (Math.abs(TILT_DEG) * Math.PI) / 180;
+    const sinR = Math.sin(rad);
+    const cosR = Math.cos(rad);
+    const LINE_GAP = 14.5;
+    const fontSpec = "700 12.5px Figtree, Inter, -apple-system, sans-serif";
+
+    const colMeta = cols.map((c, ci) => {
+      const cx = W_LEFT + ci * COL_W + COL_W * 0.5;
+      const lines = isTilted ? splitComparisonLines(c, 32) : [c];
+      const widths = lines.map((ln) => measureSvgLabelWidth(ln, fontSpec, 6.8) + 6);
+      return { raw: c, cx, lines, widths };
+    });
+
+    let TOP_H = 68;
+    let maxRightX = W_LEFT + cols.length * COL_W + 32;
+
+    if (isTilted) {
+      let maxUpDist = 48;
+      colMeta.forEach((m) => {
+        m.widths.forEach((w, li) => {
+          const lineOffset = (m.lines.length - 1 - li) * LINE_GAP;
+          const up = w * sinR + (lineOffset + 12) * cosR;
+          if (up > maxUpDist) maxUpDist = up;
+          const right = m.cx + w * cosR + 24;
+          if (right > maxRightX) maxRightX = right;
+        });
+      });
+      TOP_H = Math.ceil(maxUpDist) + 36;
+    }
+
+    const svgW = Math.ceil(maxRightX);
     const svgH = TOP_H + outOrder.length * ROW_H + 24;
     const gradeStroke = { High: 3.4, Moderate: 2.5, Low: 1.5, "Very low": 0.9 };
 
-    let svg = `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--font-sans);">`;
+    let svg = `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--font-sans);display:block;">`;
 
-    cols.forEach((c, ci) => {
-      const cx = W_LEFT + ci * COL_W + COL_W * 0.5;
-      svg += `<line x1="${cx}" y1="${TOP_H - 14}" x2="${cx}" y2="${TOP_H + outOrder.length * ROW_H - 10}" stroke="#EEF2F6" stroke-width="1.2"/>`;
-      const shortC = c.length > 26 ? c.slice(0, 25) + "…" : c;
-      svg += `<text x="${cx}" y="${TOP_H - 26}" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Figtree,sans-serif" fill="#0F172A">${shortC}</text>`;
+    const gridTopY = TOP_H - 8;
+    const gridBotY = TOP_H + outOrder.length * ROW_H - 4;
+
+    colMeta.forEach((m) => {
+      svg += `<line x1="${m.cx}" y1="${gridTopY}" x2="${m.cx}" y2="${gridBotY}" stroke="#EEF2F6" stroke-width="1.2"/>`;
+      svg += `<circle cx="${m.cx}" cy="${gridTopY}" r="2.2" fill="#CBD5E1"/>`;
+
+      if (!isTilted) {
+        svg += `<text x="${m.cx}" y="${TOP_H - 22}" text-anchor="middle" font-size="13" font-weight="700" font-family="Figtree,sans-serif" fill="#0F172A">${escSvg(m.raw)}</text>`;
+      } else {
+        const labelX = m.cx - 2;
+        const labelY = TOP_H - 18;
+        if (m.lines.length === 1) {
+          svg += `<text x="${labelX}" y="${labelY}" text-anchor="start" transform="rotate(${TILT_DEG} ${labelX} ${labelY})" font-size="12.5" font-weight="700" font-family="Figtree,sans-serif" fill="#0F172A"><title>${escSvg(m.raw)}</title>${escSvg(m.lines[0])}</text>`;
+        } else {
+          svg += `<text x="${labelX}" y="${labelY}" text-anchor="start" transform="rotate(${TILT_DEG} ${labelX} ${labelY})" font-size="12" font-weight="700" font-family="Figtree,sans-serif" fill="#0F172A"><title>${escSvg(m.raw)}</title><tspan x="${labelX}" dy="${-LINE_GAP}">${escSvg(m.lines[0])}</tspan><tspan x="${labelX}" dy="${LINE_GAP}" fill="#475569" font-weight="600">${escSvg(m.lines[1])}</tspan></text>`;
+        }
+      }
     });
 
     outOrder.forEach((outName, ri) => {
-      const cy = TOP_H + ri * ROW_H + ROW_H * 0.5 - 6;
-      svg += `<line x1="12" y1="${cy}" x2="${svgW - 16}" y2="${cy}" stroke="#F1F5F9" stroke-width="1"/>`;
-      svg += `<text x="${W_LEFT - 16}" y="${cy + 4}" text-anchor="end" font-size="13" font-weight="500" fill="#334155">${outName}</text>`;
+      const cy = TOP_H + ri * ROW_H + ROW_H * 0.5;
+      svg += `<line x1="12" y1="${cy}" x2="${W_LEFT + cols.length * COL_W + 16}" y2="${cy}" stroke="#F1F5F9" stroke-width="1"/>`;
+      svg += `<text x="${W_LEFT - 16}" y="${cy + 4}" text-anchor="end" font-size="13" font-weight="500" fill="#334155">${escSvg(outName)}</text>`;
 
       const pMatch = plaRows.find((r) => r.outcome === outName);
       if (pMatch) {
@@ -450,7 +521,7 @@
     const r = Math.max(8.5, Math.min(16.5, 6.8 + Math.log2(k + 1) * 1.9));
     const sw = gradeStroke[grade] || 1.3;
     const star = sig === "+" || sig === "-" ? `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">*</text>` : "";
-    const detailTxt = `${compName} → ${outName}: ${esStr} · k = ${k} RCTs · GRADE: ${grade} · Source: ${paper}`.replace(/"/g, "&quot;");
+    const detailTxt = escSvg(`${compName} → ${outName}: ${esStr} · k = ${k} RCTs · GRADE: ${grade} · Source: ${paper}`).replace(/'/g, "&#39;");
     return `<g style="cursor:pointer;" onclick="showBubbleDetail('${detailTxt}')" onmouseenter="showBubbleDetail('${detailTxt}')">
       <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#0F172A" stroke-width="${sw}"/>
       ${star}
@@ -536,7 +607,8 @@
     else if (sortBy === "K_DESC") items.sort((a, b) => b.k - a.k);
     else items.sort((a, b) => a.cls.localeCompare(b.cls) || b.val - a.val);
 
-    const ROW_H = 34;
+    const hasWrappedName = items.some((it) => it.name.length > 35);
+    const ROW_H = hasWrappedName ? 40 : 34;
     const TOP_H = 44;
     const BOT_H = 54;
     const X_LBL = 12;
@@ -579,7 +651,12 @@
       const x2 = scaleX(it.hi);
       const xm = scaleX(it.val);
 
-      svg += `<text x="${X_LBL}" y="${yMid + 4.5}" font-size="13" fill="#1E293B" font-weight="${isSig ? "600" : "400"}">${it.name}</text>`;
+      const nameLines = splitComparisonLines(it.name, 35);
+      if (nameLines.length === 1) {
+        svg += `<text x="${X_LBL}" y="${yMid + 4.5}" font-size="13" fill="#1E293B" font-weight="${isSig ? "600" : "400"}">${escSvg(nameLines[0])}</text>`;
+      } else {
+        svg += `<text x="${X_LBL}" y="${yMid - 2.5}" font-size="12.5" fill="#1E293B" font-weight="${isSig ? "600" : "400"}"><tspan x="${X_LBL}" dy="0">${escSvg(nameLines[0])}</tspan><tspan x="${X_LBL}" dy="14.5" fill="#475569">${escSvg(nameLines[1])}</tspan></text>`;
+      }
       svg += `<line x1="${x1}" y1="${yMid}" x2="${x2}" y2="${yMid}" stroke="${col}" stroke-width="1.9"/>`;
 
       if (isSig) {
@@ -589,8 +666,8 @@
       }
 
       svg += `<text x="825" y="${yMid + 4.5}" text-anchor="middle" font-size="12.5" fill="#1E293B">${it.val.toFixed(2)} (${it.lo.toFixed(2)} to ${it.hi.toFixed(2)})</text>`;
-      svg += `<text x="950" y="${yMid + 4.5}" text-anchor="middle" font-size="12" fill="#475569">k=${it.k} · ${it.grade}</text>`;
-      svg += `<text x="1075" y="${yMid + 4.5}" text-anchor="middle" font-size="12" fill="#64748B">${it.paper}</text>`;
+      svg += `<text x="950" y="${yMid + 4.5}" text-anchor="middle" font-size="12" fill="#475569">k=${it.k} · ${escSvg(it.grade)}</text>`;
+      svg += `<text x="1075" y="${yMid + 4.5}" text-anchor="middle" font-size="12" fill="#64748B">${escSvg(it.paper)}</text>`;
     });
 
     [-1.5, -1.0, -0.5, 0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0].forEach((tv) => {
@@ -798,4 +875,10 @@
   renderSDM();
   renderDatabaseTable();
   renderAmstarTable();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      renderBubbleProfile();
+    });
+  }
 })();
