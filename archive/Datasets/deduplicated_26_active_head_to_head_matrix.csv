@@ -1,0 +1,27 @@
+theme,comparison,outcome_column,effect_size,significance,eNNT,k_dir,k_net,GRADE,AMSTAR,source_paper,is_column_greatest
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Midazolam,ED,"0.505 [0.229, 0.810]",+,3.6,7,22,Moderate,Low,"Yang C.-Q., 2022 (NMA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Midazolam,EA,"0.551 [0.328, 0.775]",+,3.3,11,11,Moderate,Critically Low,"Zhang X., 2021 (MA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Midazolam,PAED,"0.275 [0.065, 0.485]",+,6.5,3,3,Low,Critically Low,"Jeizan P., 2025 (MA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Melatonin,EA,"0.393 [0.058, 0.726]",+,4.6,3,3,Moderate,Low,"Zhang D., 2023 (MA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Ketamine,ED,"0.189 [-0.242, 0.628]",ns,9.4,2,22,Low,Low,"Yang C.-Q., 2022 (NMA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Ketamine,EA,"0.404 [-0.090, 0.898]",ns,4.4,4,4,Low,Critically Low,"Rao Y., 2020 (MA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Propofol,ED,"0.272 [-0.657, 1.197]",ns,6.6,3,3,Very low,Critically Low,"Tang S., 2024 (MA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Propofol,EA,"0.371 [0.000, 0.722]",ns,4.8,3,3,Low,Critically Low,"Zhang X., 2021 (MA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Fentanyl,ED,"0.221 [-0.022, 0.465]",ns,8.1,2,59,Very low,Critically Low,"Wang C.-M., 2023 (NMA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Fentanyl,EA,"0.137 [-0.201, 0.478]",ns,13.0,5,5,Low,Critically Low,"Zhang X., 2021 (MA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Esketamine,ED,"0.144 [-0.265, 0.552]",ns,12.3,3,3,Very low,Critically Low,"Ghaly L., 2026 (MA)",False
+Dexmedetomidine vs active monotherapies,Dexmedetomidine vs Esketamine,PAED,"-0.158 [-1.242, 0.925]",ns,11.2,3,3,Very low,Critically Low,"Ghaly L., 2026 (MA)",False
+Add-on and dose escalation vs dexmedetomidine,Dexmedetomidine >0.5 µg/kg vs ≤0.5 µg/kg,EA,"0.983 [0.023, 1.952]",+,1.9,2,2,Low,Low,"Josephine C., 2021 (MA)",True
+Add-on and dose escalation vs dexmedetomidine,Esketamine + dexmedetomidine vs Dexmedetomidine,ED,"0.779 [0.304, 1.253]",+,2.4,2,2,Moderate,Critically Low,"Yang W., 2026 (MA)",True
+Add-on and dose escalation vs dexmedetomidine,Esketamine + dexmedetomidine vs Dexmedetomidine,PAED,"0.563 [0.109, 1.010]",+,3.2,6,6,Low,Low,"Wang Y., 2026 (MA)",True
+Add-on and dose escalation vs dexmedetomidine,Dexmedetomidine vs Ketamine + propofol,EA,"0.340 [-0.119, 0.810]",ns,5.3,2,2,Low,Critically Low,"Zhang X., 2021 (MA)",False
+Alternatives vs midazolam premedication,Clonidine vs Midazolam,ED,"0.492 [0.027, 1.009]",+,3.7,3,22,Low,Low,"Yang C.-Q., 2022 (NMA)",False
+Alternatives vs midazolam premedication,Clonidine vs Midazolam,EA,"0.330 [-0.062, 0.743]",ns,5.4,3,67,Low,Critically Low,"Wang X., 2017 (NMA)",False
+Alternatives vs midazolam premedication,Melatonin vs Midazolam,ED,"0.255 [-0.077, 0.579]",ns,7.0,2,59,Very low,Critically Low,"Wang C.-M., 2023 (NMA)",False
+Alternatives vs midazolam premedication,Melatonin vs Midazolam,EA,"0.405 [0.174, 0.628]",+,4.4,4,4,Moderate,Low,"Zhang D., 2023 (MA)",False
+Alternatives vs midazolam premedication,Ketamine vs Midazolam,ED,"0.315 [-0.096, 0.727]",ns,5.7,2,22,Low,Low,"Yang C.-Q., 2022 (NMA)",False
+Alternatives vs midazolam premedication,Ketamine vs Midazolam,EA,"-0.229 [-0.702, 0.186]",ns,7.8,2,21,Very low,Critically Low,"Tan D., 2019 (NMA)",False
+"Opioid, ketamine, and propofol comparisons",Ketamine vs Propofol,EA,"0.229 [-0.165, 0.611]",ns,7.8,2,67,Low,Critically Low,"Wang X., 2017 (NMA)",False
+"Opioid, ketamine, and propofol comparisons",Ketamine + propofol vs Propofol,EA,"0.207 [-0.225, 0.638]",ns,8.6,2,2,Very low,Critically Low,"Ng K.T., 2025 (MA)",False
+"Opioid, ketamine, and propofol comparisons",Fentanyl vs Ketamine,EA,"0.058 [-0.269, 0.393]",ns,30.6,4,67,Low,Critically Low,"Wang X., 2017 (NMA)",False
+"Opioid, ketamine, and propofol comparisons",Fentanyl vs Sufentanil,EA,"0.040 [-0.442, 0.533]",ns,44.3,3,67,Very low,Critically Low,"Wang X., 2017 (NMA)",False

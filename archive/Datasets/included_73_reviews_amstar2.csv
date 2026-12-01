@@ -1,0 +1,74 @@
+paper,short_label,year,design,k_studies,k_clean_ga,N_participants,orig_min_year,orig_max_year,AMSTAR_overall,Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q13,Q14,Q15,Q16
+"He X.-Y., 2013 (MA)",He (2013),2013,Pairwise MA,5,3,482,2002,2012,Low,Yes,Partial Yes,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,No,Yes,Yes,Yes,No
+"Costi D., 2014 (Cochrane MA)",Costi (2014),2014,Pairwise MA,158,15,14045,1991,2014,High,Yes,Yes,No,Partial Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes
+"Peng K., 2014 (MA)",Peng (2014),2014,Pairwise MA,10,5,1190,2007,2014,Critically Low,Yes,No,No,Partial Yes,Yes,Yes,No,Yes,Yes,No,No,No,No,Yes,Yes,Yes
+"Pickard A., 2014 (MA)",Pickard (2014),2014,Pairwise MA,12,10,771,2002,2013,Low,Yes,Yes,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,No,Yes,Yes,Yes,No
+"Sun L., 2014 (MA)",Sun (2014),2014,Pairwise MA,15,12,518,1994,2013,Critically Low,Yes,No,No,Yes,No,No,No,Yes,Yes,No,No,No,No,Yes,Yes,No
+"Zhang C., 2014 (MA)",Zhang (2014),2014,Pairwise MA,11,11,812,2005,2013,Critically Low,Yes,No,No,Partial Yes,No,Yes,No,Yes,Yes,No,No,No,No,Yes,Yes,Yes
+"Bu X., 2015 (MA)",Bu (2015),2015,Pairwise MA,12,5,994,2007,2014,Critically Low,Yes,Yes,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No
+"Jiang S., 2015 (MA)",Jiang (2015),2015,Pairwise MA,11,11,857,2002,2014,Low,Yes,Partial Yes,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,No
+"van Hoff S.L., 2015 (MA)",van Hoff (2015),2015,Pairwise MA,9,8,997,1994,2013,Low,Yes,Partial Yes,No,Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Tan Y., 2016 (MA)",Tan (2016),2016,Pairwise MA,13,13,1528,2000,2014,Critically Low,Yes,No,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,No,No,Yes,Yes,No
+"Wang W., 2016 (NMA)",Wang (2016),2016,NMA,38,38,4032,1999,2015,Critically Low,Yes,Yes,No,Partial Yes,No,No,No,Yes,Yes,No,No,No,No,No,No,Yes
+"Cho H.K., 2017 (MA)",Cho (2017),2017,Pairwise MA,9,9,615,2003,2015,Critically Low,Yes,No,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,No,No,Yes,Yes,Yes
+"Feng J.F., 2017 (MA)",Feng (2017),2017,Pairwise MA,12,4,870,2007,2015,Critically Low,Yes,No,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,No,No,Yes,Yes,No
+"Jun J.H., 2017 (MA)",Jun (2017),2017,Pairwise MA,13,5,1168,2008,2016,Critically Low,Yes,Yes,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes
+"Kim N., 2017 (MA)",Kim (2017),2017,Pairwise MA,10,10,718,2002,2015,Low,Yes,Yes,No,Partial Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Xie M., 2017 (MA)",Xie (2017),2017,Pairwise MA,10,7,555,2003,2015,Critically Low,Yes,No,No,Yes,Yes,No,No,Yes,Yes,No,No,No,No,Yes,Yes,No
+"Wang X., 2017 (NMA)",Wang (2017),2017,NMA,67,67,5909,1999,2016,Critically Low,Yes,No,No,Yes,No,No,No,Yes,Yes,No,Yes,No,No,No,Yes,Yes
+"Cho H.K., 2018 (MA)",Cho (2018),2018,Pairwise MA,15,7,1552,2003,2017,Critically Low,Yes,No,No,Partial Yes,No,No,No,Partial Yes,Yes,No,Yes,No,No,Yes,No,Yes
+"Tan D., 2019 (NMA)",Tan (2019),2019,NMA,21,21,1551,2007,2018,Critically Low,Yes,No,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes
+"Chiang F.W., 2020 (MA)",Chiang (2020),2020,Pairwise MA,8,8,520,2011,2019,Low,Yes,Yes,No,Yes,Yes,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Lang B., 2020 (MA)",Lang (2020),2020,Pairwise MA,34,11,2281,2004,2019,Critically Low,Yes,No,No,Partial Yes,No,Yes,No,Partial Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Rao Y., 2020 (MA)",Rao (2020),2020,Pairwise MA,63,38,7714,1996,2020,Critically Low,Yes,Yes,No,Partial Yes,No,Yes,No,Yes,Yes,No,No,Yes,Yes,Yes,No,No
+"Tang W., 2020 (MA)",Tang (2020),2020,Pairwise MA,24,24,2042,2004,2019,Critically Low,Yes,No,No,Partial Yes,Yes,Yes,No,Yes,Yes,No,Yes,No,No,Yes,Yes,No
+"Yang X., 2020 (MA)",Yang (2020),2020,Pairwise MA,14,14,2549,2004,2020,Critically Low,Yes,Yes,No,Partial Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No
+"Jiao H., 2020 (NMA)",Jiao (2020),2020,NMA,25,25,2151,1999,2017,Critically Low,Yes,No,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Josephine C., 2021 (MA)",Josephine (2021),2021,Pairwise MA,4,3,2835,2017,2018,Low,Yes,Yes,No,Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Koo C.-H., 2021 (MA)",Koo (2021),2021,Pairwise MA,10,9,712,2010,2020,Low,Yes,Partial Yes,No,Partial Yes,Yes,Yes,No,Yes,Yes,No,Yes,No,Yes,Yes,Yes,Yes
+"Liu D., 2021 (MA)",Liu (2021),2021,Pairwise MA,13,8,1040,2010,2021,Critically Low,Yes,No,No,Partial Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Shah U.J., 2021 (MA)",Shah (2021),2021,Pairwise MA,19,16,990,2017,2021,Low,Yes,Yes,No,Partial Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Song J., 2021 (MA)",Song (2021),2021,Pairwise MA,11,9,801,2011,2018,Critically Low,Yes,No,No,Partial Yes,Yes,Yes,No,Yes,Yes,No,Yes,No,No,Yes,Yes,Yes
+"Xu C., 2021 (MA)",Xu (2021),2021,Pairwise MA,4,4,1123,2008,2021,Critically Low,Yes,No,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Zhang X., 2021 (MA)",Zhang (2021),2021,Pairwise MA,67,54,5688,2005,2021,Critically Low,Yes,No,No,Partial Yes,Yes,No,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes
+"Petre M.A., 2021 (NMA)",Petre (2021),2021,NMA,66,57,5257,1997,2020,High,Yes,Yes,Yes,Partial Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Wang H.-Y., 2021 (NMA)",Wang (2021),2021,NMA,70,62,6904,1995,2021,Critically Low,Yes,Yes,No,Yes,No,Yes,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes
+"Alassaf H.M., 2022 (MA)",Alassaf (2022),2022,Pairwise MA,8,3,629,2020,2022,Critically Low,Yes,Yes,No,Partial Yes,No,No,No,Partial Yes,Yes,No,Yes,No,No,Yes,No,Yes
+"Dwivedi P., 2022 (MA)",Dwivedi (2022),2022,Pairwise MA,10,4,734,2012,2020,Low,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Lin J., 2022 (MA)",Lin (2022),2022,Pairwise MA,10,3,1233,2014,2021,Critically Low,Yes,Yes,No,Partial Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No
+"Shen Q.-H., 2022 (MA)",Shen (2022),2022,Pairwise MA,8,6,635,2010,2020,High,Yes,Yes,Yes,Partial Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Tang Y.X., 2022 (MA)",Tang (2022),2022,Pairwise MA,16,10,1585,2005,2022,Critically Low,Yes,Yes,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes
+"Xiao Y., 2022 (MA)",Xiao (2022),2022,Pairwise MA,12,12,1103,2007,2020,High,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Yang C.-Q., 2022 (NMA)",Yang (2022),2022,NMA,48,22,1730,1992,2022,Low,Yes,Yes,No,Partial Yes,Yes,Yes,No,Yes,Yes,No,Yes,No,Yes,No,Yes,Yes
+"Elmeligy M.S.M., 2023 (MA)",Elmeligy (2023),2023,Pairwise MA,5,5,2601,2015,2023,Critically Low,Yes,No,No,Partial Yes,Yes,No,No,Yes,Yes,No,No,No,No,No,No,Yes
+"Liu X., 2023 (MA)",Liu (2023),2023,Pairwise MA,10,3,727,2015,2022,Critically Low,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes
+"Na H.-S., 2023 (MA)",Na (2023),2023,Pairwise MA,20,12,2103,2015,2022,Critically Low,Yes,Yes,No,Yes,No,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes
+"Zhang D., 2023 (MA)",Zhang (2023),2023,Pairwise MA,14,5,951,2005,2022,Low,Yes,Yes,No,Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Kuo H.C., 2023 (NMA)",Kuo (2023),2023,NMA,7,7,573,2010,2022,High,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Partial Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Wang C.-M., 2023 (NMA)",Wang (2023),2023,NMA,59,59,5199,2001,2021,Critically Low,Yes,Yes,No,Partial Yes,No,Yes,No,Yes,Yes,No,No,No,No,Yes,Yes,Yes
+"Fu S., 2024 (MA)",Fu (2024),2024,Pairwise MA,7,5,512,2014,2023,Critically Low,Yes,Yes,No,Yes,Yes,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes
+"Jen C.-K., 2024 (MA)",Jen (2024),2024,Pairwise MA,9,5,885,2011,2022,Critically Low,Yes,Yes,No,Partial Yes,Yes,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Yes
+"Ng K.T., 2024 (MA)",Ng (2024),2024,Pairwise MA,8,3,789,2008,2023,Critically Low,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No
+"Pereira E.M.M., 2024 (MA)",Pereira (2024),2024,Pairwise MA,16,8,1239,2008,2023,Low,Yes,Yes,No,Partial Yes,Yes,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Tang S., 2024 (MA)",Tang (2024),2024,Pairwise MA,4,24,3395,2006,2024,Critically Low,Yes,Yes,No,Partial Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes
+"Hu W., 2024 (NMA)",Hu (2024),2024,NMA,20,9,2521,2011,2024,Critically Low,Yes,Yes,No,Partial Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,No,Yes,Yes
+"Li Y., 2024 (NMA)",Li (2024),2024,NMA,15,13,1566,2015,2024,Critically Low,Yes,No,No,Partial Yes,Yes,No,No,Yes,Yes,No,Yes,No,No,Yes,Yes,Yes
+"Al Mutair A., 2025 (MA)",Al Mutair (2025),2025,Pairwise MA,4,3,669,2017,2022,Critically Low,Yes,Yes,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Yes
+"Ericksen A.M., 2025 (MA)",Ericksen (2025),2025,Pairwise MA,30,5,1133,2012,2025,Critically Low,Yes,No,No,Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"He J., 2025 (MA)",He (2025),2025,Pairwise MA,36,11,3773,2005,2024,Critically Low,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,No,No,No,Yes,Yes,No
+"Jeizan P., 2025 (MA)",Jeizan (2025),2025,Pairwise MA,6,4,668,2011,2025,Critically Low,Yes,No,No,Yes,Yes,No,No,Yes,Yes,No,Yes,No,No,No,Yes,Yes
+"Liu J., 2025 (MA)",Liu (2025),2025,Pairwise MA,23,11,1996,2020,2025,Low,Yes,Yes,No,Partial Yes,No,Yes,No,Partial Yes,Yes,No,Yes,No,Yes,Yes,Yes,Yes
+"Ng K.T., 2025 (MA)",Ng (2025),2025,Pairwise MA,17,12,1480,2007,2023,Critically Low,Yes,Yes,No,Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes
+"Olsen J.M., 2025 (MA)",Olsen (2025),2025,Pairwise MA,16,7,1634,2005,2022,Low,Yes,Yes,No,Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Zhang Y., 2025 (MA)",Zhang Y. (2025),2025,Pairwise MA,23,3,2847,2020,2025,Critically Low,Yes,Yes,No,Yes,Yes,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No
+"Zhang X., 2025 (MA)",Zhang X. (2025),2025,Pairwise MA,7,3,496,2006,2022,Critically Low,Yes,Yes,No,Partial Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Yes
+"Wu H., 2025 (NMA)",Wu (2025),2025,NMA,15,10,1965,2004,2022,Critically Low,Yes,No,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,No,No,No,Yes,Yes
+"Zhang C.-J., 2025 (NMA)",Zhang C.-J. (2025),2025,NMA,100,100,8800,1999,2024,Critically Low,Yes,Yes,No,Yes,Yes,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No
+"Ghaly L., 2026 (MA)",Ghaly (2026),2026,Pairwise MA,5,3,481,2021,2026,Critically Low,Yes,Yes,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Yes
+"Kim J.-N., 2026 (MA)",Kim (2026),2026,Pairwise MA,6,4,1231,2022,2026,Low,Yes,Yes,No,Yes,Yes,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Lateiresh M., 2026 (MA)",Lateiresh (2026),2026,Pairwise MA,8,8,916,2022,2026,Critically Low,Yes,Yes,No,Partial Yes,No,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes
+"Silva R., 2026 (MA)",Silva (2026),2026,Pairwise MA,6,6,414,2005,2026,High,Yes,Yes,Yes,Partial Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Wang Y., 2026 (MA)",Wang (2026),2026,Pairwise MA,6,6,515,2023,2026,Low,Yes,Yes,No,Yes,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Yang W., 2026 (MA)",Yang (2026),2026,Pairwise MA,11,4,1142,2022,2026,Critically Low,Yes,Yes,No,Yes,No,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes
+"Zaki H.A., 2026 (MA)",Zaki (2026),2026,Pairwise MA,3,3,1475,2014,2026,Low,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
+"Fu S., 2026 (NMA)",Fu (2026),2026,NMA,70,70,7617,1997,2023,Low,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes
