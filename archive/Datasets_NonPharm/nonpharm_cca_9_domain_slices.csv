@@ -1,0 +1,10 @@
+Slice,c,N,r,CCA_pct
+Global (all 20 included reviews),20,280,140,5.26
+Global Clean Pediatric RCTs Only (all 20 reviews),20,273,134,5.46
+"Multi-Modal Non-Pharm NMAs (Liu 2026, Chen 2025, Zhang 2026)",3,90,62,22.58
+"All Four NMAs (Liu 2026, Chen 2025, Zhang 2026, Luo 2025a)",4,139,101,12.54
+"Dedicated VR Pairwise MAs (Zhao 2025, Song 2026, Taylan 2025)",3,34,21,30.95
+Digital / VR / Video / Visual (7 reviews incl. Luo 2025a & Taylan 2025),7,101,63,10.05
+Digital / VR / Video / Visual Pairwise MAs Only (6 reviews),6,52,36,8.89
+"Sensory / Acupoint / Family / Nursing MAs (Cao, Mihara, Baek, Fu)",4,35,32,3.12
+Intraoperative EEG / BIS Monitoring MAs (6 reviews),6,47,17,35.29
