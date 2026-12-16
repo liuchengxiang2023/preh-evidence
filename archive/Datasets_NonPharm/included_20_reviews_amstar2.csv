@@ -1,21 +1,21 @@
-Review_ID,Short_Name,Citation,Type,Item2_Protocol*,Item4_Search*,Item5_DupScreen,Item6_DupExtract,Item7_ExclList*,Item9_RoB*,Item10_StudyFund,Item11_StatMethod*,Item12_RoBImpact,Item13_RoBInterp*,Item15_PubBias*,Item16_COI_Fund,Critical_Flaws_Count,Overall_Rating
-R01,Liu 2026,Liu et al. (2026),NMA,Y,PY,Y,Y,Y,Y,N,Y,N,Y,Y,Y,0,Moderate
-R02,Chen 2025,Chen et al. (2025),NMA,Y,PY,Y,Y,Y,Y,N,Y,N,N,Y,Y,1,Low
-R03,Zhang 2026,Zhang et al. (2026),NMA,Y,PY,Y,Y,N,Y,N,Y,N,N,Y,Y,2,Critically low
-R04,Luo 2025a,"Luo et al. (2025, JAMA Pediatr)",NMA,Y,PY,Y,Y,N,Y,N,Y,Y,Y,Y,Y,1,Low
-R05,Zhao 2025,Zhao et al. (2025),MA,Y,PY,Y,Y,N,Y,N,Y,Y,Y,N,Y,2,Critically low
-R06,Wang 2025,Wang et al. (2025),MA,Y,PY,Y,Y,N,Y,N,Y,N,N,N,Y,3,Critically low
-R07,Luo 2025b,"Luo et al. (2025, JMIR)",MA,Y,PY,Y,Y,N,Y,N,Y,N,N,N,Y,3,Critically low
-R08,Song 2026,Song et al. (2026),MA,PY,PY,Y,Y,N,Y,N,N,N,N,N,Y,4,Critically low
-R09,She 2022,She et al. (2022),MA,N,PY,Y,Y,Y,Y,N,Y,N,N,N,Y,3,Critically low
-R10,Cao 2024,Cao et al. (2024),MA,PY,PY,Y,Y,N,Y,N,Y,N,N,N,Y,3,Critically low
-R11,Mihara 2023,Mihara et al. (2023),MA+TSA,Y,Y,Y,Y,N,Y,N,Y,Y,Y,N,Y,2,Critically low
-R12,Baek 2024,Baek & Kim (2024),MA,PY,PY,Y,Y,N,N,N,N,N,Y,N,N,4,Critically low
-R13,Fu 2026,Fu et al. (2026),MA,PY,PY,Y,Y,Y,Y,N,N,N,N,Y,Y,2,Critically low
-R14,Haidar 2026,Haidar et al. (2026),MA,PY,PY,Y,Y,N,Y,N,Y,N,N,N,Y,3,Critically low
-R15,Javed 2026,Javed et al. (2026),MA+TSA,PY,PY,Y,Y,N,Y,N,Y,N,N,N,Y,3,Critically low
-R16,de Oliveira 2025,de Oliveira et al. (2025),MA,PY,PY,N,Y,N,Y,N,Y,N,N,N,Y,3,Critically low
-R17,Derylo 2026,Derylo et al. (2026),MA,PY,PY,Y,Y,N,Y,N,Y,N,Y,Y,Y,1,Low
-R18,Xie 2025,Xie et al. (2025),MA+TSA,PY,PY,Y,PY,N,Y,N,Y,N,N,Y,Y,2,Critically low
-R19,Chen 2026,Chen et al. (2026),MA,N,PY,Y,Y,N,Y,N,Y,N,N,N,Y,4,Critically low
-R20,Taylan 2025,Taylan et al. (2025),MA,PY,PY,Y,N,N,Y,N,Y,N,N,Y,Y,2,Critically low
+Review_ID,Short_Name,Citation,Type,Item1_PICO,Item2_Protocol*,Item3_DesignJust,Item4_Search*,Item5_DupScreen,Item6_DupExtract,Item7_ExclList*,Item8_StudyDetail,Item9_RoB*,Item10_StudyFund,Item11_StatMethod*,Item12_RoBImpact,Item13_RoBInterp*,Item14_HetExplain,Item15_PubBias*,Item16_COI_Fund,Critical_Flaws_Count,NonCritical_Flaws_Count,Overall_Rating
+R01,Liu 2026,Liu et al. (2026),NMA,Y,Y,N,PY,Y,Y,Y,Y,Y,N,Y,N,Y,Y,Y,Y,0,3,Moderate
+R02,Chen 2025,Chen et al. (2025),NMA,Y,Y,N,PY,Y,Y,Y,Y,Y,N,Y,N,N,Y,Y,Y,1,3,Low
+R03,Zhang 2026,Zhang et al. (2026),NMA,Y,Y,N,PY,Y,Y,N,Y,Y,N,Y,N,N,N,Y,Y,2,4,Critically low
+R04,Luo 2025a,"Luo et al. (2025, JAMA Pediatr)",NMA,Y,Y,N,PY,Y,Y,N,Y,Y,N,Y,Y,Y,Y,Y,Y,1,2,Low
+R05,Zhao 2025,Zhao et al. (2025),MA,Y,Y,N,PY,Y,Y,N,Y,Y,N,Y,Y,Y,Y,N,Y,2,2,Critically low
+R06,Wang 2025,Wang et al. (2025),MA,Y,Y,N,PY,Y,Y,N,PY,Y,N,Y,N,N,Y,N,Y,3,3,Critically low
+R07,Luo 2025b,"Luo et al. (2025, JMIR)",MA,Y,Y,N,PY,Y,Y,N,Y,Y,N,Y,N,N,Y,N,Y,3,3,Critically low
+R08,Song 2026,Song et al. (2026),MA,Y,PY,N,PY,Y,Y,N,Y,Y,N,N,N,N,Y,N,Y,4,3,Critically low
+R09,She 2022,She et al. (2022),MA,Y,N,N,PY,Y,Y,Y,Y,Y,N,Y,N,N,N,N,Y,3,4,Critically low
+R10,Cao 2024,Cao et al. (2024),MA,Y,PY,N,PY,Y,Y,N,Y,Y,N,Y,N,N,Y,N,Y,3,3,Critically low
+R11,Mihara 2023,Mihara et al. (2023),MA+TSA,Y,Y,N,Y,Y,Y,N,Y,Y,N,Y,Y,Y,Y,N,Y,2,2,Critically low
+R12,Baek 2024,Baek & Kim (2024),MA,Y,PY,N,PY,Y,Y,N,Y,N,N,N,N,Y,N,N,N,4,5,Critically low
+R13,Fu 2026,Fu et al. (2026),MA,Y,PY,N,PY,Y,Y,Y,Y,Y,N,N,N,N,Y,Y,Y,2,3,Critically low
+R14,Haidar 2026,Haidar et al. (2026),MA,Y,PY,N,PY,Y,Y,N,Y,Y,N,Y,N,N,Y,N,Y,3,3,Critically low
+R15,Javed 2026,Javed et al. (2026),MA+TSA,Y,PY,N,PY,Y,Y,N,Y,Y,N,Y,N,N,Y,N,Y,3,3,Critically low
+R16,de Oliveira 2025,de Oliveira et al. (2025),MA,Y,PY,N,PY,N,Y,N,Y,Y,N,Y,N,N,N,N,Y,3,5,Critically low
+R17,Derylo 2026,Derylo et al. (2026),MA,Y,PY,N,PY,Y,Y,N,Y,Y,N,Y,N,Y,Y,Y,Y,1,3,Low
+R18,Xie 2025,Xie et al. (2025),MA+TSA,Y,PY,N,PY,Y,PY,N,Y,Y,N,Y,N,N,Y,Y,Y,2,3,Critically low
+R19,Chen 2026,Chen et al. (2026),MA,Y,N,N,PY,Y,Y,N,PY,Y,N,Y,N,N,N,N,Y,4,4,Critically low
+R20,Taylan 2025,Taylan et al. (2025),MA,Y,PY,N,PY,Y,N,N,Y,Y,N,Y,N,N,Y,Y,Y,2,4,Critically low

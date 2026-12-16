@@ -90,8 +90,8 @@
       module: "nonpharm",
       cat_en: "EBI-PedED · MODULE 2: NON-PHARMACOLOGICAL, NURSING & EEG/BIS CARE (OSF: osf.io/ujnzt)",
       cat_zh: "EBI-PedED · 模块二：非药物、围术期护理与术中脑电（EEG/BIS）干预（OSF 注册：osf.io/ujnzt）",
-      sub_en: "20 MAs & NMAs (2022–2026) · 134 unique surgical RCTs (CCA = 5.46%) · 90 estimates (77 canonical PICOs)",
-      sub_zh: "20 篇综述（4 篇 NMA + 16 篇成对 MA）· 134 项独立手术全麻 RCT（CCA = 5.46%）· 90 条效应量（77 项去重主比较）",
+      sub_en: "20 MAs & NMAs (2022–2026) · 134 unique paediatric RCTs (CCA = 5.46%, Slight) · 90 estimates (77 canonical)",
+      sub_zh: "20 篇综述（4 篇 NMA + 16 篇成对 MA）· 134 项独立儿科 RCT（全局 CCA = 5.46%，轻微重叠）· 90 条效应量（77 项主比较）",
       rows: [
         {
           code: "Modality & Cross-Review Bubble Matrix",
@@ -173,8 +173,8 @@
       meth_band_sub: "Adapted from the U-REACH living knowledge-translation framework for perioperative nursing & anesthesia care.",
       step1_t: "Comprehensive Umbrella Retrieval & Citation Tracking",
       step1_d: "Systematic capture of pairwise and network meta-analyses across perioperative pharmacological, nursing/behavioral, sensory, and EEG/BIS-guided interventions.",
-      step2_t: "Primary-Trial Forensic De-Contamination & CCA Audit",
-      step2_d: "Every primary study is audited to purge non-RCTs, adult cohorts, or non-surgical sedation trials, quantifying primary-trial overlap (CCA) and re-pooling clean general-anesthesia RCTs.",
+      step2_t: "Primary-Trial Eligibility Verification & CCA Overlap Analysis",
+      step2_d: "Primary studies are verified against eligibility criteria to exclude non-randomised cohorts or adult trials where re-pooling is feasible, quantifying primary-trial overlap (CCA) across domains.",
       step3_t: "Harmonised eSMD, ARD/eNNT & Algorithmic GRADE",
       step3_d: "Binary and continuous outcomes are harmonised onto transparent clinical scales alongside 16-item AMSTAR-2 and dual 5-domain GRADE certainty ratings.",
       step4_t: "Stakeholder-Tailored Interactive Hub",
@@ -239,8 +239,8 @@
       meth_band_sub: "遵循 U-REACH 活体循证转化范式，深度融合围术期护理照护与麻醉医学临床场景。",
       step1_t: "全量伞状检索与反向引文追踪",
       step1_d: "系统检索围术期药物、以家庭为中心的护理行为干预、感官预适应及术中脑电（EEG/BIS）监测的全部成对与网状 Meta 分析。",
-      step2_t: "原始试验级“去污染”重合并与 CCA 重叠审计",
-      step2_d: "逐篇核查原始试验，剔除成人、非随机对照及非手术门诊检查镇静混杂研究，量化原始文献重叠度（CCA）并重合并纯手术全麻 RCT。",
+      step2_t: "原始试验级纳排核查重合并与 CCA 重叠分析",
+      step2_d: "逐篇核查原始试验设计，剔除非随机队列及成人研究并重合并手术全麻 RCT，分领域量化原始文献重叠度（CCA）。",
       step3_t: "统一 eSMD / ARD / eNNT 换算与客观双轨 GRADE",
       step3_d: "将二分类与连续型结局统一调和至透明临床标尺，同步完成 16 条目 AMSTAR-2 质量精评与算法化/保守双轨 GRADE 证据分级。",
       step4_t: "面向医护与家庭的交互式转化工具",
@@ -1053,7 +1053,7 @@
       valHeader: allAreMd ? "MD (95% CI)" : "eSMD / Raw MD (95% CI)",
       xCaption: allAreMd
         ? "Raw mean difference (values < 0 indicate faster recovery / lower score favouring intervention)"
-        : "Harmonised eSMD = −ln(OR or RR)/1.81 or −SMD (values > 0 favour intervention; ▲ marks unstandardized raw MD)",
+        : "Harmonised eSMD = −ln(OR_eq)/1.81 (RR converted to equivalent OR at baseline risk p0) or −SMD (values > 0 favour intervention; ▲ marks raw MD)",
     });
   }
 
@@ -1576,9 +1576,10 @@
   // 11. View 6: Methodology, CCA Primary-Trial Overlap & AMSTAR-2 Tables
   // -------------------------------------------------------------------------
   function ccaInterp(pct) {
-    if (pct <= 5.0) return "Slight overlap (0–5%)";
-    if (pct <= 10.0) return "Moderate overlap (6–10%)";
-    if (pct <= 15.0) return "High overlap (11–15%)";
+    const pInt = Math.floor(Number(pct) + 0.5);
+    if (pInt <= 5) return "Slight overlap (0–5%)";
+    if (pInt <= 10) return "Moderate overlap (6–10%)";
+    if (pInt <= 15) return "High overlap (11–15%)";
     return "Very high overlap (>15%)";
   }
 
@@ -1596,17 +1597,17 @@
     if (ACTIVE_MODULE === "nonpharm") {
       if (subEl) {
         subEl.textContent =
-          "20 systematically appraised pairwise & network meta-analyses (2022–2026; 4 NMAs + 16 MAs) · 134 unique clean pediatric surgical RCTs (2001–2025; global clean CCA = 5.46%)";
+          "20 systematically appraised pairwise & network meta-analyses (2022–2026; 4 NMAs + 16 MAs) · 134 unique paediatric RCTs (129 surgical OR RCTs; global CCA = 5.46% [Slight]) · PROSPERO CRD420261538842";
       }
       if (protoCard) {
         protoCard.innerHTML = `
           <h3 style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--slate-900);margin-bottom:10px;">
-            Non-Pharmacological &amp; EEG/BIS Forensic Synthesis Protocol
+            Non-Pharmacological &amp; EEG/BIS Evidence Synthesis Protocol (PROSPERO CRD420261538842)
           </h3>
           <p style="font-size:13.8px;color:var(--slate-600);line-height:1.68;">
             <strong>1. Dual-Stream Retrieval &amp; Citation Tracking:</strong> Four databases (PubMed/MEDLINE, Embase, Web of Science, Cochrane; 2,409 records) plus backward citation tracking across 853 references yielded 20 eligible quantitative syntheses.<br/>
-            <strong>2. Trial-Level De-Contamination &amp; Re-Pooling:</strong> Non-randomized cohorts and outpatient procedural-sedation studies were audited at the primary-trial level (e.g., pure-RCT DL &amp; REML–mHKSJ re-pooling of <em>Fu et al., 2026</em> and <em>Baek &amp; Kim, 2024</em>), constructing a clean 20 × 134 surgical RCT matrix.<br/>
-            <strong>3. Dual GRADE &amp; Baseline-Anchored ARD:</strong> Binary effects were anchored to the empirical median control risk (<strong>39.8%</strong> across 18 RCTs) alongside Algorithmic and Conservative 5-domain GRADE ratings.
+            <strong>2. Trial-Level Verification &amp; Pure-RCT Re-Pooling:</strong> Non-randomised cohorts were excluded via trial-level re-pooling (DL &amp; REML–mHKSJ re-synthesis of <em>Fu et al., 2026</em> and <em>Baek &amp; Kim, 2024</em>), alongside a 20 × 134 primary-trial CCA overlap audit and three-rule canonical selection sensitivity analysis.<br/>
+            <strong>3. Dual 5-Domain GRADE &amp; Multi-Baseline ARD:</strong> Binary effects were converted to equivalent ORs prior to Chinn (2000) transformation and anchored to 20%, 39.8% (empirical median across 9 surgical RCT control pools), and 60% baseline risks alongside Primary and Strict Protocol-Conservative GRADE ratings.
           </p>`;
       }
       if (oaLinks) {
@@ -1614,6 +1615,7 @@
           <a class="oa-dl-pill" href="archive/PREH_PedED_NonPharm_Protocol.pdf" target="_blank" rel="noopener">↓ Non-Pharm Protocol PDF</a>
           <a class="oa-dl-pill" href="archive/Datasets_NonPharm/nonpharm_all_90_verified_estimates.csv" download>↓ 90 Estimates CSV</a>
           <a class="oa-dl-pill" href="archive/Datasets_NonPharm/nonpharm_canonical_77_pico_estimates.csv" download>↓ 77 Canonical CSV</a>
+          <a class="oa-dl-pill" href="archive/Datasets_NonPharm/nonpharm_sensitivity_3rules_77_contrasts.csv" download>↓ 3-Rule Sensitivity CSV</a>
           <a class="oa-dl-pill" href="archive/Datasets_NonPharm/nonpharm_cca_20x134_overlap_matrix.csv" download>↓ 20×134 CCA Matrix CSV</a>`;
       }
       if (ccaSec && ccaBody) {
@@ -1626,18 +1628,18 @@
               <td>${s.N}</td>
               <td>${s.r}</td>
               <td><strong style="color:${s.CCA_pct > 15 ? "var(--rose-600)" : "var(--emerald-600)"};">${Number(s.CCA_pct).toFixed(2)}%</strong></td>
-              <td style="font-size:12.5px;color:var(--slate-500);">${ccaInterp(s.CCA_pct)}</td>
+              <td style="font-size:12.5px;color:var(--slate-500);">${escSvg(s.Category || ccaInterp(s.CCA_pct))}</td>
             </tr>`
           )
           .join("");
       }
       if (amHead) {
         amHead.innerHTML = LANG === "en"
-          ? `AMSTAR-2 Appraisal &amp; Forensic Audit of All 20 Non-Pharmacological / EEG Reviews
+          ? `16-Item AMSTAR-2 Appraisal &amp; Trial-Level Verification Across All 20 Reviews
              <span style="font-size:13px;font-weight:500;color:var(--slate-500);margin-left:10px;">
                High: 0 (0.0%) · Moderate: 1 (5.0%) · Low: 3 (15.0%) · Critically Low: 16 (80.0%)
              </span>`
-          : `全部 20 篇非药物与术中脑电综述的 AMSTAR-2 质量评价与原始文献核查
+          : `全部 20 篇非药物与术中脑电综述的 16 项 AMSTAR-2 质量评价与原始文献核查
              <span style="font-size:13px;font-weight:500;color:var(--slate-500);margin-left:10px;">
                High: 0 (0.0%) · Moderate: 1 (5.0%) · Low: 3 (15.0%) · Critically Low: 16 (80.0%)
              </span>`;
